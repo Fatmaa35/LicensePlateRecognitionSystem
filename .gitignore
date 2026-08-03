@@ -21,3 +21,6 @@ env/
 
 # Local configuration / logs
 .gemini/
+
+# Generated detection outputs
+plaka_fotograflari/
