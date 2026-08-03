@@ -148,14 +148,25 @@ st.markdown(
         }
 
         div[data-testid="stMetric"] {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 8px;
+            background: var(--surface) !important;
+            border: 1px solid var(--line) !important;
+            border-radius: 8px !important;
             padding: 0.8rem 0.9rem;
         }
 
+        /* Metric values (make them dark) */
+        div[data-testid="stMetric"] [data-testid="stMetricValue"],
+        div[data-testid="stMetric"] [data-testid="stMetricValue"] > div,
+        div[data-testid="stMetric"] [data-testid="stMetricValue"] span {
+            color: var(--text) !important;
+        }
+
+        /* Metric labels */
+        div[data-testid="stMetric"] [data-testid="stMetricLabel"],
+        div[data-testid="stMetric"] [data-testid="stMetricLabel"] > div,
+        div[data-testid="stMetric"] [data-testid="stMetricLabel"] span,
         div[data-testid="stMetric"] label {
-            color: var(--muted);
+            color: var(--muted) !important;
         }
 
         .stButton > button {
@@ -165,7 +176,56 @@ st.markdown(
         }
 
         .stFileUploader section {
-            border-radius: 8px;
+            background-color: var(--surface) !important;
+            border: 2px dashed var(--accent) !important;
+            border-radius: 12px !important;
+            padding: 1.5rem !important;
+            transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease !important;
+        }
+
+        .stFileUploader section:hover {
+            border-color: var(--accent) !important;
+            background-color: var(--accent-soft) !important;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.08) !important;
+        }
+
+        /* Set text colors inside the uploader to match the theme */
+        .stFileUploader section [data-testid="stMarkdownContainer"] p,
+        .stFileUploader section span,
+        .stFileUploader section div {
+            color: var(--text) !important;
+            font-weight: 500 !important;
+        }
+
+        /* Browse files button styling */
+        .stFileUploader section button {
+            background-color: var(--accent) !important;
+            color: white !important;
+            border: none !important;
+            border-radius: 8px !important;
+            padding: 0.5rem 1rem !important;
+            transition: background-color 0.2s ease, transform 0.1s ease !important;
+        }
+
+        .stFileUploader section button:hover {
+            background-color: #0d5e58 !important;
+            transform: scale(1.02) !important;
+        }
+
+        /* Uploaded file container background and text */
+        .stFileUploader [data-testid="stFileUploaderFileData"],
+        .stFileUploader [data-testid="stFileUploaderFile"] {
+            background-color: var(--surface-soft) !important;
+            border: 1px solid var(--line) !important;
+            border-radius: 8px !important;
+            padding: 0.5rem 1rem !important;
+            margin-top: 0.5rem !important;
+        }
+
+        .stFileUploader [data-testid="stFileUploaderFileData"] *,
+        .stFileUploader [data-testid="stFileUploaderFile"] * {
+            color: var(--text) !important;
+            fill: var(--text) !important;
         }
 
         @media (max-width: 760px) {
